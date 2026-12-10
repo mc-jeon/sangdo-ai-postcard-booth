@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>상도AI탐구생활 성과공유회 · AI 엽서 부스 기획안</title>
+<meta name="description" content="12월 11일(금) 성과공유회 AI 엽서 부스 운영 기획안. 내 휴대폰으로 나노바나나3 그림을 만들고, QR로 단톡방에 올리면 바로 엽서로 출력합니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI로 그린 우리 동네, 바로 엽서로 | 상도AI탐구생활 성과공유회">
+<meta property="og:description" content="12/11(금) 부스 기획안 · 5가지 겨울 테마 · 휴대폰으로 만들고 QR로 보내면 즉석 출력">
+<meta property="og:url" content="https://mc-jeon.github.io/sangdo-ai-postcard-booth/">
+<meta property="og:image" content="https://mc-jeon.github.io/sangdo-ai-postcard-booth/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI로 그린 우리 동네, 바로 엽서로 | 상도AI탐구생활 성과공유회">
+<meta name="twitter:description" content="12/11(금) 부스 기획안 · 5가지 겨울 테마 · 휴대폰으로 만들고 QR로 보내면 즉석 출력">
+<meta name="twitter:image" content="https://mc-jeon.github.io/sangdo-ai-postcard-booth/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{
+  --paper:#f7f8fb; --card:#ffffff; --ink:#1d2a44; --muted:#5b6782; --line:#d9deea;
+  --stamp:#c8372d; --stamp-soft:#fbe9e7; --sea:#245b9e; --sea-soft:#e6eef9;
+  --ok:#2f7a4b; --ok-soft:#e5f3ea; --warn:#9a6200; --warn-soft:#fdf2dc;
+  --display:"Do Hyeon","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --paper:#12161f; --card:#1a2030; --ink:#e7ebf4; --muted:#a3adc2; --line:#2e3750;
+  --stamp:#ef6b5f; --stamp-soft:#3a2120; --sea:#7fb0ee; --sea-soft:#1e2b42;
+  --ok:#6fcf93; --ok-soft:#1b3326; --warn:#f0bd5a; --warn-soft:#3a2d12; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7;word-break:keep-all}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 4rem}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .in{max-width:860px;margin:0 auto;display:flex;gap:.4rem;overflow-x:auto;padding:.6rem 16px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:.9rem;padding:.25rem .7rem;border-radius:999px;border:1px solid var(--line)}
+nav a:hover,nav a:focus-visible{color:var(--ink);border-color:var(--sea);outline:none}
+header.hero{padding:2.5rem 0 1.5rem}
+.eyebrow{font-size:.8rem;letter-spacing:.08em;color:var(--stamp);font-weight:700}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2rem,6vw,3rem);line-height:1.15;margin:.3rem 0 .8rem}
+h2{font-family:var(--display);font-weight:400;font-size:1.9rem;margin:0 0 .4rem}
+h3{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p{margin:.4rem 0}
+section{padding:2.2rem 0;border-top:2px dashed var(--line);scroll-margin-top:60px}
+.lead{color:var(--muted);max-width:62ch}
+.stamp{display:inline-block;font-family:var(--display);color:var(--stamp);border:2px solid var(--stamp);padding:.1rem .6rem;border-radius:4px;transform:rotate(-2deg);font-size:1rem}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1.2rem}
+.postcard{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1rem 1.1rem;position:relative;min-width:0}
+.postcard::after{content:"";position:absolute;top:10px;right:10px;width:34px;height:40px;border:2px dotted var(--stamp);border-radius:3px;opacity:.55}
+.postcard b{display:block;font-family:var(--display);font-weight:400;font-size:1.25rem;margin-bottom:.2rem;padding-right:44px}
+.tbl{overflow-x:auto;margin:1rem 0;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:.93rem}
+th,td{padding:.6rem .75rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--sea-soft);font-weight:700}
+tr:last-child td{border-bottom:none}
+td.t{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.blank{display:inline-block;min-width:4.5em;border-bottom:2px solid var(--warn);color:var(--warn);font-weight:700;padding:0 .2rem}
+.pill{display:inline-block;font-size:.75rem;font-weight:700;padding:.05rem .5rem;border-radius:999px;margin-right:.2rem}
+.pill.s{background:var(--sea-soft);color:var(--sea)} .pill.d{background:var(--ok-soft);color:var(--ok)} .pill.a{background:var(--stamp-soft);color:var(--stamp)}
+.note{border-left:4px solid var(--warn);background:var(--warn-soft);padding:.8rem 1rem;border-radius:0 6px 6px 0;margin:1rem 0}
+.note.red{border-color:var(--stamp);background:var(--stamp-soft)}
+.note.blue{border-color:var(--sea);background:var(--sea-soft)}
+.note strong:first-child{display:block}
+ol.steps{list-style:none;padding:0;margin:1rem 0;counter-reset:s;display:grid;gap:.8rem}
+ol.steps>li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.9rem 1rem .9rem 3.6rem;position:relative;min-width:0}
+ol.steps>li::before{content:counter(s);position:absolute;left:.9rem;top:.85rem;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--stamp);color:#fff;font-weight:700;display:grid;place-items:center;font-size:.95rem}
+.ifstuck{margin-top:.4rem;font-size:.9rem;color:var(--muted)}
+.ifstuck::before{content:"막히면 → ";font-weight:700;color:var(--warn)}
+.flow{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.flow div{flex:1 1 130px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--sea);border-radius:6px;padding:.7rem .8rem;font-size:.92rem;min-width:0}
+.flow div b{display:block;font-size:1rem}
+.themes{display:grid;gap:1rem;margin:1rem 0}
+.theme{background:var(--card);border:1px dashed var(--stamp);border-radius:6px;padding:1rem 1.1rem;min-width:0}
+.theme h3{margin:0 0 .3rem;font-family:var(--display);font-weight:400;font-size:1.45rem}
+.theme h3 small{font-family:var(--body);font-size:.85rem;color:var(--stamp);margin-right:.4rem}
+.theme .why{font-size:.92rem;color:var(--muted)}
+.prompt{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:.8rem;font-size:.93rem;margin:.6rem 0;white-space:pre-wrap}
+.slot{color:var(--stamp);font-weight:700}
+button.copy{font:inherit;font-size:.85rem;font-weight:700;background:var(--sea);color:var(--card);border:none;border-radius:4px;padding:.35rem .9rem;cursor:pointer}
+button.copy:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+.check{list-style:none;padding:0;margin:.6rem 0;columns:2 260px;column-gap:1.5rem}
+.check li{break-inside:avoid;padding-left:1.6rem;position:relative;margin-bottom:.35rem}
+.check li::before{content:"";position:absolute;left:0;top:.35rem;width:1rem;height:1rem;border:2px solid var(--muted);border-radius:3px}
+.script{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sea);border-radius:6px;padding:1rem;margin:.6rem 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.two>div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1rem;min-width:0}
+.src{font-size:.85rem;color:var(--muted)} .src a{color:var(--sea);word-break:break-all}
+a{color:var(--sea)}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav,button.copy{display:none}section{break-inside:auto}.theme,.tbl,ol.steps>li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<nav aria-label="목차"><div class="in">
+  <a href="#summary">한눈에</a><a href="#themes">5가지 테마</a><a href="#flow">참여 순서</a><a href="#time">진행표</a><a href="#roles">역할</a><a href="#print">출력 방법</a><a href="#ment">안내 멘트</a><a href="#check">준비물</a><a href="#risk">비상 대응</a><a href="#report">결과보고</a><a href="#src">출처</a>
+</div></nav>
+<main class="wrap">
+<header class="hero">
+  <div class="eyebrow">상도AI탐구생활 · 2026 동작구 자발적 평생학습 모임</div>
+  <h1>AI로 그린 우리 동네,<br>바로 엽서로</h1>
+  <p class="lead">성과공유회 AI 엽서 부스 운영 기획안입니다. 참여자가 <b>자기 휴대폰</b>으로 구글 Flow의 <b>나노바나나3</b>를 써서 그림을 만들고, QR로 들어온 단톡방에 올리면 동아리가 그 자리에서 엽서로 뽑아 드립니다.</p>
+  <p><span class="stamp">2026. 12. 11. (금)</span></p>
+</header>
+
+<section id="summary">
+  <h2>한눈에 보기</h2>
+  <div class="tbl"><table>
+    <tr><th style="width:24%">항목</th><th>내용</th></tr>
+    <tr><td>행사</td><td>2026 자발적 평생학습 모임 성과공유회 · 상도AI탐구생활 체험부스(지역사회 환원활동)</td></tr>
+    <tr><td>일시</td><td>2026년 12월 11일(금) <span class="blank">시간 확인</span> ~ <span class="blank">시간 확인</span></td></tr>
+    <tr><td>장소</td><td><span class="blank">장소·부스 위치 확인</span> (전기 콘센트·와이파이 여부 확인)</td></tr>
+    <tr><td>운영 인원</td><td>동아리원 <span class="blank">○명</span> · 최소 4명(안내 1, 생성 도우미 1, 출력 2)</td></tr>
+    <tr><td>참여 목표</td><td><span class="blank">○○명</span> · 1인 엽서 1장 (잘 안 나온 경우 1회 재출력)</td></tr>
+    <tr><td>이미지 도구</td><td>구글 Flow의 나노바나나3 (구글 계정 무료). 안 되면 제미나이 앱, 그래도 안 되면 동아리 기기</td></tr>
+    <tr><td>출력</td><td>포토프린터(캐논 셀피 계열) 2대 · 엽서 크기 100×148mm</td></tr>
+    <tr><td>참여자 소요</td><td>1인 약 7~10분 (그림 만들기 3~5분, 출력 대기 2~3분)</td></tr>
+  </table></div>
+  <div class="summary">
+    <div class="postcard"><b>병목은 출력 자리</b>참여자가 각자 휴대폰으로 그림을 만드니 그리는 줄은 생기지 않습니다. 단톡방에서 사진을 받아 프린터로 보내는 출력 담당자에게 일이 몰리므로 프린터 1대에 1명씩 둡니다.</div>
+    <div class="postcard"><b>닉네임 = 번호표</b>단톡방 닉네임을 번호표 번호로 정하게 하면 누구 엽서인지 바로 압니다. 실명이나 전화번호는 받지 않습니다.</div>
+    <div class="postcard"><b>오늘 꼭 시험해 보기</b>Flow는 12월 8일에 막 바뀌었습니다. 오늘 휴대폰 3대 이상으로 「생성 → 단톡방 전송 → 출력」을 한 번 끝까지 해 보세요.</div>
+  </div>
+</section>
+
+<section id="themes">
+  <h2>5가지 테마</h2>
+  <p class="lead">12월이라는 때(크리스마스·연말·새해), 상도동이라는 곳, 그리고 AI이기에 가능한 상상을 섞었습니다. 빨간 <span class="slot">[대괄호]</span> 부분만 참여자 마음대로 바꾸면 됩니다.</p>
+  <p><span class="pill s">계절</span><span class="pill d">상도동</span><span class="pill a">AI 상상</span> 표시는 각 테마가 무엇을 살렸는지 보여 줍니다.</p>
+  <div class="themes">
+    <article class="theme">
+      <h3><small>테마 1</small>눈 내린 상도동 크리스마스</h3>
+      <p><span class="pill s">계절</span><span class="pill d">상도동</span></p>
+      <p class="why">모든 연령대가 쉽게 고르는 대표 테마입니다. 크리스마스 시즌이라 엽서를 바로 선물하기 좋고, 우리 동네 시장 골목이라 지역 색이 납니다.</p>
+      <div class="prompt" id="p1">눈 내리는 크리스마스 저녁, 서울 상도동의 정겨운 전통시장 골목. 노란 불빛이 새어 나오는 작은 가게들과 붕어빵 포장마차, 그리고 목도리를 두른 <span class="slot">[함께 그리고 싶은 것: 우리 강아지 / 손주 캐릭터 / 눈사람]</span>. 따뜻한 동화책 수채화 일러스트, 세로 엽서 구도, 글자 없이</div>
+      <button class="copy" data-target="p1">프롬프트 복사</button>
+    </article>
+    <article class="theme">
+      <h3><small>테마 2</small>2027 정미년, 붉은 양 연하장</h3>
+      <p><span class="pill s">계절</span></p>
+      <p class="why">2027년은 정미년(丁未年), 붉은 양의 해입니다. 한 해를 마무리하는 성과공유회와 잘 맞고, 어르신들이 가장 반기는 테마입니다.</p>
+      <div class="prompt" id="p2">2027년 정미년 새해, 붉은 색동 조끼를 입은 귀여운 아기 양이 <span class="slot">[복주머니 / 떡국 / 해돋이]</span> 앞에서 공손히 세배하는 모습. 한국 전통 민화와 파스텔 수채화를 섞은 연하장 그림, 여백을 넉넉히, 세로 엽서 구도, 글자 없이</div>
+      <button class="copy" data-target="p2">프롬프트 복사</button>
+    </article>
+    <article class="theme">
+      <h3><small>테마 3</small>장승배기 장승이 지키는 우리 동네</h3>
+      <p><span class="pill d">상도동</span><span class="pill s">계절</span></p>
+      <p class="why">상도동의 옛 지명 '장승배기'에서 따왔습니다. 정조가 화성 행차 길에 이곳에 장승을 세우게 했다는 이야기가 전해집니다. 동네 이야기를 아이들에게 들려주기 좋은 테마입니다.</p>
+      <div class="prompt" id="p3">눈 내린 겨울밤, 웃는 얼굴의 오래된 나무 장승 두 개가 언덕 위 서울 상도동 마을을 따뜻하게 지켜 주는 모습. 장승 곁에는 <span class="slot">[까치 / 썰매 타는 아이들 / 동네 고양이]</span>. 한국 전래동화 그림책 스타일, 세로 엽서 구도, 글자 없이</div>
+      <button class="copy" data-target="p3">프롬프트 복사</button>
+    </article>
+    <article class="theme">
+      <h3><small>테마 4</small>2050년, 미래의 상도동</h3>
+      <p><span class="pill a">AI 상상</span><span class="pill d">상도동</span></p>
+      <p class="why">AI이기에 그릴 수 있는 장면입니다. 언덕이 많은 동네 특징을 살렸고, "우리 동네에 이런 게 생기면 좋겠다"는 이야기가 자연스럽게 나옵니다.</p>
+      <div class="prompt" id="p4">2050년 미래의 서울 상도동, 눈 내린 겨울 저녁. 언덕길을 둥실둥실 날아오르는 마을버스, 옥상 정원과 햇빛 발전 지붕이 있는 골목 집들, 그리고 <span class="slot">[우리 동네에 생겼으면 하는 것: 하늘 정원 / 로봇 택배 / 눈썰매장]</span>. 밝고 희망찬 부드러운 3D 애니메이션 스타일, 세로 엽서 구도, 글자 없이</div>
+      <button class="copy" data-target="p4">프롬프트 복사</button>
+    </article>
+    <article class="theme">
+      <h3><small>테마 5</small>2027년의 나에게 보내는 소원 엽서</h3>
+      <p><span class="pill a">AI 상상</span><span class="pill s">계절</span></p>
+      <p class="why">새해 소원을 그림으로 만드는 테마입니다. 내 얼굴 사진을 올리지 않고 캐릭터로 그리므로 개인정보 걱정이 없습니다.</p>
+      <div class="prompt" id="p5"><span class="slot">[내년에 이루고 싶은 일: 건강하게 등산하기 / 가족 여행 / 자격증 합격]</span>을 이룬 나의 모습. 실제 인물이 아닌 동글동글한 귀여운 캐릭터로, 겨울 햇살과 반짝이는 소원 별이 있는 따뜻한 그림책 일러스트, 세로 엽서 구도, 글자 없이</div>
+      <button class="copy" data-target="p5">프롬프트 복사</button>
+    </article>
+  </div>
+  <div class="note blue"><strong>엽서에 글귀를 넣고 싶다면</strong>
+  프롬프트 끝의 "글자 없이"를 지우고 <b>"아래쪽에 '새해 복 많이 받으세요'라는 한글 손글씨"</b>처럼 넣어 보세요. 한글이 틀리게 나올 수 있으니, 출력하기 전에 글자를 꼭 확인합니다.</div>
+  <div class="note"><strong>테마 카드 쓰는 법</strong>
+  다섯 테마를 A5 카드로 인쇄해 테이블에 펼쳐 둡니다. 참여자는 고른 카드의 QR이나 이 페이지에서 프롬프트를 복사해 붙여 넣습니다. 휴대폰 입력이 어려운 분은 마이크 버튼으로 말로 입력하도록 돕습니다.</div>
+</section>
+
+<section id="flow">
+  <h2>참여자 동선</h2>
+  <div class="flow">
+    <div><b>① 접수</b>번호표 받기. 연령대만 체크 (1분)</div>
+    <div><b>② 테마 고르기</b>카드 5장 중 하나 (30초)</div>
+    <div><b>③ 그림 만들기</b>내 휴대폰 → Flow → 나노바나나3 (3~5분)</div>
+    <div><b>④ 보내기</b>QR로 단톡방 입장 → 닉네임은 번호표 번호 → 그림 올리기 (1분)</div>
+    <div><b>⑤ 받기</b>설문 QR 응답하며 대기 → 번호 부르면 엽서 받기 (2~3분)</div>
+  </div>
+  <h3>참여자 화면 순서 (안내판에 그대로 인쇄)</h3>
+  <ol class="steps">
+    <li>휴대폰 카메라로 <b>Flow QR</b>을 찍어 구글 Flow를 엽니다. 구글 계정으로 로그인합니다.
+      <div class="ifstuck">구글 계정이 없거나 로그인이 막히면 제미나이 앱을 쓰고, 그것도 안 되면 동아리 태블릿을 씁니다(동아리 계정).</div></li>
+    <li>새 프로젝트에서 <b>이미지</b>를 고르고, 모델이 <b>나노바나나3</b>인지 확인합니다. 비율은 <b>세로</b>로 둡니다.</li>
+    <li>테마 카드의 프롬프트를 붙여 넣고 <span class="slot">[대괄호]</span> 부분만 내 이야기로 바꾼 뒤 만들기를 누릅니다.</li>
+    <li>마음에 드는 그림 1장을 <b>휴대폰에 저장</b>합니다. 다시 만들어도 됩니다(무료 한도 안에서).</li>
+    <li><b>단톡방 QR</b>을 찍어 들어갑니다. 닉네임을 <b>번호표 번호</b>(예: 027)로 정하고, 저장한 그림 1장을 올립니다.
+      <div class="ifstuck">사진이 흐리게 가면 카카오톡 사진 전송에서 '원본'을 골라 다시 올립니다.</div></li>
+    <li>설문 QR에 답하며 기다립니다. 번호를 부르면 엽서를 받아 갑니다.</li>
+  </ol>
+</section>
+
+<section id="time">
+  <h2>당일 진행표</h2>
+  <p class="lead">행사 시간이 정해지면 '시작'에 맞춰 채우세요. 시작 시각을 기준으로 앞뒤 시간을 적었습니다.</p>
+  <div class="tbl"><table>
+    <tr><th style="width:18%">시간</th><th style="width:22%">구분</th><th>할 일</th><th style="width:16%">담당</th></tr>
+    <tr><td class="t">시작 90분 전</td><td>도착·설치</td><td>부스 배치, 전원·멀티탭 연결, 프린터 2대 켜기, 노트북 카카오톡 PC 로그인, 단톡방 열기</td><td>전원</td></tr>
+    <tr><td class="t">시작 60분 전</td><td>시험 출력</td><td>동아리원 휴대폰으로 테마 1장씩 생성 → 단톡방 → 프린터별 1장씩 출력. 색감·여백 확인</td><td>출력 2명</td></tr>
+    <tr><td class="t">시작 30분 전</td><td>진열·브리핑</td><td>샘플 엽서 10장 진열, 테마 카드·QR 안내판 세우기, 역할 확인, 사진 담당 정하기</td><td>전원</td></tr>
+    <tr><td class="t">시작</td><td>부스 운영</td><td>접수 → 생성 도움 → 출력. 30분마다 참여자 수·출력 매수 기록</td><td>역할별</td></tr>
+    <tr><td class="t">시작 후 1시간마다</td><td>점검</td><td>인화지 남은 양, 단톡방 밀린 사진, 와이파이 상태 점검. 대기 10명 넘으면 생성 도우미 1명을 출력으로</td><td>안내 담당</td></tr>
+    <tr><td class="t">성과 발표 시간</td><td>발표 연계</td><td><span class="blank">발표 여부 확인</span> 발표가 있다면 오늘 만든 엽서 몇 장을 화면에 보여 주며 "배운 것을 주민과 나눴다"를 강조</td><td>대표</td></tr>
+    <tr><td class="t">종료 30분 전</td><td>마감 안내</td><td>새 접수 마감, 대기 중인 출력 마무리</td><td>안내 담당</td></tr>
+    <tr><td class="t">종료</td><td>정리</td><td>단톡방 공지(이미지 정리 안내), 최종 집계(참여자·출력 매수·설문 수), 단체 사진, 장비 회수</td><td>전원</td></tr>
+  </table></div>
+</section>
+
+<section id="roles">
+  <h2>역할 나누기</h2>
+  <div class="tbl"><table>
+    <tr><th style="width:18%">자리</th><th style="width:10%">인원</th><th>하는 일</th><th style="width:26%">장비</th></tr>
+    <tr><td>안내·접수</td><td>1명</td><td>번호표 배부, 연령대 체크, 테마 카드 설명, 개인정보·저작권 안내, 대기 관리</td><td>번호표, 명부, 테마 카드, QR 안내판</td></tr>
+    <tr><td>생성 도우미</td><td>1~2명</td><td>참여자 옆에서 로그인·프롬프트 입력을 돕기. 어르신·어린이 먼저. 휴대폰이 어려운 분은 동아리 태블릿으로</td><td>동아리 태블릿 1~2대(동아리 구글 계정 로그인)</td></tr>
+    <tr><td>출력 A</td><td>1명</td><td>단톡방에서 홀수 번호 사진 저장 → 프린터 A 출력 → 엽서 뒷면에 번호 메모 → 번호 불러 전달</td><td>노트북 1 + 프린터 A</td></tr>
+    <tr><td>출력 B</td><td>1명</td><td>짝수 번호 담당. 나머지는 출력 A와 같음</td><td>노트북 1(또는 휴대폰 앱) + 프린터 B</td></tr>
+    <tr><td>기록</td><td>돌아가며</td><td>사진 촬영(아래 촬영 목록), 30분마다 참여자·출력 매수 집계</td><td>휴대폰</td></tr>
+  </table></div>
+  <p>홀수·짝수로 나누면 두 사람이 같은 사진을 두 번 뽑는 일을 막을 수 있습니다. 출력한 사진에는 단톡방에서 ✔ 이모지로 공감을 눌러 '출력 완료' 표시를 합니다.</p>
+</section>
+
+<section id="print">
+  <h2>출력 방법</h2>
+  <ol class="steps">
+    <li>노트북 카카오톡 PC에서 단톡방을 엽니다. <b>설정 › 채팅</b>에서 사진을 원본 화질로 받도록 맞춥니다.</li>
+    <li>새로 올라온 사진을 눌러 <b>저장</b>합니다. 파일 이름 앞에 번호표 번호를 붙여 두면(예: 027.jpg) 나중에 결과보고 정리가 쉽습니다.</li>
+    <li>사진을 열어 <b>인쇄</b> → 프린터 선택 → 용지 <b>엽서(100×148mm)</b>, <b>여백 없음</b> → 인쇄합니다.
+      <div class="ifstuck">사진 위아래가 잘리면 '사진을 프레임에 맞춤'을 끄거나, 휴대폰의 Canon PRINT 앱으로 바로 출력합니다.</div></li>
+    <li>엽서가 나오면 1분쯤 말린 뒤 뒷면에 번호를 연필로 적고 번호를 불러 전달합니다.</li>
+  </ol>
+  <div class="note"><strong>하단 띠(동아리·구청 표기)를 넣을지</strong>
+  "상도AI탐구생활 · 2026 동작구 자발적 평생학습 모임 지원" 띠를 넣으면 결과보고 때 좋은 증거가 됩니다. 다만 사진마다 틀에 넣으면 한 장에 30초 이상 더 걸립니다. 줄이 짧을 때만 틀을 쓰고, 붐비면 그림만 바로 뽑으세요. 미리 띠를 넣은 샘플 엽서 10장은 꼭 진열합니다.</div>
+</section>
+
+<section id="ment">
+  <h2>안내 멘트</h2>
+  <h3>부스 앞에서 (30초)</h3>
+  <div class="script">"안녕하세요, 상도AI탐구생활입니다. 올해 저희가 배운 AI 그림 그리기를 나눠 드리려고 나왔어요. 휴대폰으로 말 한 줄만 쓰시면 AI가 그림을 그려 주고, 그걸 바로 엽서로 뽑아 드립니다. 무료예요. 테마 다섯 개 중에 하나 골라 보시겠어요?"</div>
+  <h3>단톡방 입장 안내</h3>
+  <div class="script">"그림이 다 되면 이 QR로 단톡방에 들어오세요. 이름 대신 번호표 번호를 닉네임으로 써 주시고, 그림 한 장만 올려 주시면 됩니다. 단톡방에 올린 그림은 다른 참여자도 볼 수 있어요. 행사가 끝나면 방은 정리합니다."</div>
+  <h3>단톡방 공지 (미리 등록)</h3>
+  <div class="script">📮 상도AI탐구생활 AI 엽서 출력방<br>
+1. 닉네임은 번호표 번호로 바꿔 주세요 (예: 027)<br>
+2. 그림은 1인 1장만 올려 주세요. 사진 전송은 '원본'으로!<br>
+3. 얼굴 사진, 다른 사람 사진, 유명 캐릭터 그림은 출력하지 않아요<br>
+4. 이 방은 <span class="blank">○월 ○일</span>에 정리합니다. 올린 그림은 출력 외에는 쓰지 않으며, 활동 기록에 쓰는 것은 따로 동의를 받습니다.</div>
+</section>
+
+<section id="check">
+  <h2>준비물 체크리스트</h2>
+  <div class="two">
+    <div><h3 style="margin-top:0">장비</h3>
+      <ul class="check">
+        <li>포토프린터 2대 + 전원 어댑터·케이블</li>
+        <li>인화지(엽서 크기) 전부 + 여분 카트리지</li>
+        <li>출력용 노트북 2대 (카카오톡 PC 로그인, 프린터 드라이버 설치)</li>
+        <li>동아리 태블릿 1~2대 (구글 계정 로그인, Flow 열어 두기)</li>
+        <li>멀티탭 2개(5구 이상), 연장선</li>
+        <li>휴대폰 핫스팟 2대 (행사장 와이파이 대비)</li>
+        <li>보조배터리·충전 케이블 (참여자 휴대폰용 C타입·라이트닝)</li>
+      </ul></div>
+    <div><h3 style="margin-top:0">인쇄물</h3>
+      <ul class="check">
+        <li>테마 카드 5장 (A5, 프롬프트·QR 포함)</li>
+        <li>QR 안내판: Flow / 단톡방 / 설문 3종</li>
+        <li>참여자 화면 순서 안내판 (위 6단계)</li>
+        <li>"AI 그림, 이것만 지켜요" 안내판 (얼굴 사진·유명 캐릭터 금지)</li>
+        <li>번호표 001~<span class="blank">수량</span>, 참여 명부(연령대만)</li>
+        <li>샘플 엽서 10장 (하단 띠 포함)</li>
+        <li>현수막 또는 테이블 배너 (동작구 지원 표기)</li>
+        <li>연필, 엽서 비닐 슬리브(선택)</li>
+      </ul></div>
+  </div>
+  <h3>오늘(12/10) 끝낼 일</h3>
+  <ol class="steps">
+    <li><b>단톡방 만들기:</b> 카카오톡 오픈채팅 '그룹채팅'으로 만들고 위 공지를 등록합니다. 링크로 QR을 만듭니다.</li>
+    <li><b>통째로 시험하기:</b> 동아리원 휴대폰 3대 이상(안드로이드·아이폰 섞어서)으로 Flow 로그인 → 나노바나나3 생성 → 단톡방 전송 → 실제 출력까지 해 봅니다. 시간을 재고, 그림 구석의 워터마크 위치와 엽서에서 잘리는 부분을 확인합니다.</li>
+    <li><b>테마 카드·QR 안내판 인쇄:</b> 이 페이지의 프롬프트를 그대로 씁니다.</li>
+    <li><b>샘플 엽서 10장:</b> 테마마다 2장씩 미리 뽑아 진열용으로 준비합니다. 인터넷이 끊겨도 보여 줄 수 있습니다.</li>
+    <li><b>행사 정보 받기:</b> 주최 측에 시간·부스 위치·전기·와이파이·발표 순서를 확인하고 이 페이지의 빈칸을 채웁니다.</li>
+  </ol>
+</section>
+
+<section id="risk">
+  <h2>비상 대응</h2>
+  <div class="tbl"><table>
+    <tr><th style="width:30%">상황</th><th>대응</th></tr>
+    <tr><td>참여자가 구글 계정이 없음 / 로그인 못 함</td><td>동아리 태블릿(동아리 계정)으로 생성 도우미가 함께 만듭니다. 만 14세 미만 어린이도 이 방법으로 합니다.</td></tr>
+    <tr><td>Flow가 휴대폰에서 잘 안 열림</td><td>제미나이 앱 또는 gemini.google.com에서 이미지 만들기를 씁니다. 프롬프트는 그대로 쓰면 됩니다.</td></tr>
+    <tr><td>무료 한도 초과 메시지</td><td>다른 모델로 바꾸거나 동아리 태블릿으로 옮깁니다. 동아리 계정도 한도가 있으니 태블릿마다 다른 계정을 씁니다.</td></tr>
+    <tr><td>와이파이 끊김</td><td>핫스팟으로 전환합니다. 출력 노트북부터 연결합니다.</td></tr>
+    <tr><td>프린터 1대 고장·용지 걸림</td><td>나머지 1대로 몰고, 출력 담당 1명은 접수로 옮겨 대기를 관리합니다. 대기가 길면 "단톡방 그림 파일은 그대로 남는다"고 안내합니다.</td></tr>
+    <tr><td>단톡방에 사진이 몰림</td><td>올라온 순서대로 뽑습니다. 출력 완료한 사진에 공감 표시를 하여 빠진 사람이 없게 합니다.</td></tr>
+    <tr><td>얼굴 사진·유명 캐릭터·부적절한 그림</td><td>정중히 다른 테마로 다시 만들도록 안내하고 출력하지 않습니다.</td></tr>
+    <tr><td>인화지가 모자람</td><td>1시간마다 남은 양을 확인합니다. 남은 장수가 대기 인원보다 적으면 재출력을 멈추고 1인 1장만 뽑습니다.</td></tr>
+  </table></div>
+</section>
+
+<section id="report">
+  <h2>결과보고용으로 남길 것</h2>
+  <p class="lead">구청 결과보고에는 활동사진(학습 2장 이상, 지역사회 연계 2회 이상)이 필요합니다. 오늘 부스는 '지역사회 환원활동'의 핵심 증거입니다.</p>
+  <div class="two">
+    <div><h3 style="margin-top:0">숫자</h3>
+      <ul class="check">
+        <li>참여자 수 (30분 단위, 연령대별)</li>
+        <li>출력 매수, 재출력 수</li>
+        <li>테마별 선택 수</li>
+        <li>설문 응답 수와 만족도 평균</li>
+      </ul></div>
+    <div><h3 style="margin-top:0">사진 촬영 목록</h3>
+      <ul class="check">
+        <li>부스 전경 (현수막·동작구 표기 보이게)</li>
+        <li>동아리원이 1:1로 돕는 장면</li>
+        <li>휴대폰 화면으로 그림이 만들어지는 장면</li>
+        <li>프린터에서 엽서가 나오는 장면</li>
+        <li>엽서를 받은 손 (얼굴은 동의받은 경우만)</li>
+        <li>테마별 대표 엽서 (동의받은 것)</li>
+        <li>동아리 단체 사진</li>
+      </ul></div>
+  </div>
+  <h3>설문 (3문항 + 한 줄)</h3>
+  <ol class="steps">
+    <li>오늘 체험에 얼마나 만족하셨나요? (1~5점)</li>
+    <li>AI로 그림을 만들어 본 것이 처음인가요? (예 / 아니요)</li>
+    <li>이런 AI 배움 모임에 참여해 보고 싶으신가요? (예 / 관심 있음 / 아니요) + 한 줄 소감</li>
+  </ol>
+  <div class="note red"><strong>개인정보</strong>
+  명부에는 연령대만 받습니다. 단톡방은 행사 뒤 정한 날에 정리합니다. 결과보고서에 참여자 그림이나 사진을 넣을 때는 현장에서 따로 동의를 받습니다(어린이는 보호자 동의).</div>
+</section>
+
+<section id="src">
+  <h2>출처와 확인할 것</h2>
+  <p class="src">나노바나나3와 Flow 무료 사용 조건은 12월 10일 기준 외부 글에서 확인했고, 구글 공식 안내 페이지에서는 확인하지 못했습니다. 무료 계정은 하루 20장 정도라는 글이 있으나 출처마다 다릅니다. 1인 1~3장이면 충분하지만, 오늘 시험해 확인하세요.</p>
+  <ul class="src">
+    <li><a href="https://medium.com/@jins5677/how-to-use-nano-banana-3-20-free-images-a-day-in-google-flow-how-it-differs-from-nano-banana-pro-22287fba81dc">How to Use Nano Banana 3: 20 Free Images a Day in Google Flow (Medium)</a></li>
+    <li><a href="https://apidog.com/blog/how-to-use-nano-banana-3-for-free/">Nano Banana 3 Free: 5 Ways to Use It Without Paying (Apidog)</a></li>
+    <li><a href="https://omidsaffari.com/blog/google-flow">Google Flow: What It Is, What It Costs, and How to Start</a></li>
+    <li><a href="https://magister1318.blog/2026/03/14/%EA%B5%AC%EA%B8%80-flow-%EC%99%84%EC%A0%84%EC%A0%95%EB%B3%B5-%EB%AC%B4%EB%A3%8C%EB%A1%9C-ai-%EC%98%81%EC%83%81%C2%B7%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%A7%8C%EB%93%9C%EB%8A%94-%EB%B2%95/">구글 Flow 완전정복: 무료로 AI 영상·이미지 만드는 법</a></li>
+    <li><a href="https://wikidocs.net/blog/@insightbridge/34949/">나노바나나 사용법: 제미나이 앱 무료 한도 (AI 인사이트 브리지)</a></li>
+  </ul>
+  <p class="src">상도AI탐구생활 · 2026 동작구 자발적 평생학습 모임 지원사업</p>
+</section>
+</main>
+<script>
+document.querySelectorAll('button.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.dataset.target).innerText.trim();
+    var done=function(){var o=b.textContent;b.textContent='복사했어요';setTimeout(function(){b.textContent=o},1500)};
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done()})}else{fallback(t);done()}
+  });
+});
+function fallback(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+</script>
+</body>
+</html>
