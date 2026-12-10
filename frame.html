@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>엽서 틀 씌우기 · 상도AI탐구생활</title>
+<style>
+:root{--ink:#1d2a44;--muted:#5b6782;--line:#d9deea;--sea:#245b9e;--pink:#e8407f;--paper:#f7f8fb}
+body{margin:0;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:var(--paper);color:var(--ink)}
+.wrap{max-width:1100px;margin:0 auto;padding:20px}
+h1{font-size:24px;margin:0 0 4px} .lead{color:var(--muted);margin:0 0 16px}
+#drop{border:3px dashed var(--sea);border-radius:12px;background:#fff;padding:36px;text-align:center;font-size:18px;cursor:pointer}
+#drop.over{background:#e6eef9}
+.bar{display:flex;gap:10px;align-items:center;margin:14px 0;flex-wrap:wrap}
+button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:10px 16px;background:var(--sea);color:#fff;cursor:pointer}
+button.sub{background:#fff;color:var(--sea);border:2px solid var(--sea)}
+label{font-size:15px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.item img{width:100%;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.item p{margin:6px 0;font-size:13px;word-break:break-all}
+.item a{font-weight:700;color:var(--sea)}
+.tip{font-size:14px;color:var(--muted);line-height:1.6}
+</style></head><body><div class="wrap">
+<h1>엽서 틀 씌우기</h1>
+<p class="lead">단톡방에서 저장한 그림을 넣으면 하단에 <b>상도AI탐구생활</b> 띠와 <b>소식방 QR</b>이 들어간 엽서 인쇄 파일(100×148mm, 1200×1800px)을 만듭니다. 인터넷이 없어도 됩니다.</p>
+<div id="drop">여기에 그림 파일을 끌어다 놓거나 <b>눌러서 고르세요</b> (여러 장 가능)<input id="file" type="file" accept="image/*" multiple hidden></div>
+<div class="bar">
+  <label><input type="checkbox" id="auto" checked> 만들면 바로 저장(다운로드)</label>
+  <button class="sub" id="all">전체 다시 저장</button>
+  <button class="sub" id="clear">목록 비우기</button>
+</div>
+<div id="list"></div>
+<p class="tip">인쇄: 저장된 파일을 열어 <b>인쇄</b> → 프린터 선택 → 용지 <b>엽서(100×148mm)</b> · <b>여백 없음</b>.<br>
+파일 이름은 원래 이름 앞에 ‘엽서_’가 붙습니다. 단톡방에서 저장할 때 번호표 번호를 이름으로 쓰면(예: 027.jpg) 그대로 ‘엽서_027.jpg’가 됩니다.</p>
+</div>
+<script>
+const QR = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYwAAAGMAQMAAADz9wcJAAAABlBMVEUdKkT///+FlnZXAAABr0lEQVR42u2cS27DMAwFiV5A97+lbqA2scWfVyG1aNExjMCOPZtgQErPcmR9uk0BAQEB+W2I6DbWaxe5Lt2nI9yw5pd8vIH8Z+Tt2LiNM8Gu05/jmW/AMZCaY76I7Xpln/4GHANpOvaS6nJs1zEcAzlex7RR6imOgRwcj7lx165mg/EYSNuxNK987swrQXqOpTTj/n7XsccN/MggpV4545eam42l8QV1DKRex6Zcjlle4Xpojs5wDKQ0HrNKpXVsxjBWZwQ4BlLtlX4399Q0DfxxDKSTXahUU0LO7zomjoF0HNOQ/x7e70tkFyD9Mf8zDcvdc1/FMZBaHbMJ5kqdEcdATtQxbZRu3YV1STWNDBakl13EyaP4ykY+BnLAsdgQffJvB8wrQTrPxKNX1ivHCs+VqGMgZcd2ZJEeJ4Xggl4JcmLdha0ZEzeXDGM2fmSQah1zpczPKNP6WBwDqTgW30uyCraPw8pYHAMpOZY6o88u7E4cAznkWFiXOMLqCxwD6Tumkb4vX/YIAMdA2uOx8OKbW4+hg38cA+nOK33O7+aVvDMC0nGMf6EBAQH5y8g3UQ5I8J8Wa0AAAAAASUVORK5CYII=";
+const W = 1200, H = 1800, BAND = 260, IMG_H = H - BAND, SAFE = 56;
+const FONT = '"Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+const qrImg = new Image(); const qrReady = new Promise(r => { qrImg.onload = r; }); qrImg.src = QR;
+const made = [];
+
+async function compose(src) {
+  await qrReady;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+  // 그림: 위쪽 영역을 꽉 채우도록 가운데 기준 자르기
+  const s = Math.max(W / src.width, IMG_H / src.height);
+  const dw = src.width * s, dh = src.height * s;
+  g.drawImage(src, (W - dw) / 2, (IMG_H - dh) / 2, dw, dh);
+  // 하단 띠
+  g.fillStyle = '#ffffff'; g.fillRect(0, IMG_H, W, BAND);
+  g.fillStyle = '#e8407f'; g.fillRect(0, IMG_H, W, 8);
+  const q = 176, qx = W - SAFE - q, qy = IMG_H + 22;
+  g.drawImage(qrImg, qx, qy, q, q);
+  g.fillStyle = '#5b6782'; g.font = 'bold 22px ' + FONT; g.textAlign = 'center';
+  g.fillText('소식방 참여', qx + q / 2, qy + q + 26);
+  g.textAlign = 'left';
+  g.fillStyle = '#1d2a44'; g.font = 'bold 66px ' + FONT;
+  g.fillText('상도AI탐구생활', SAFE, IMG_H + 98);
+  g.fillStyle = '#245b9e'; g.font = 'bold 34px ' + FONT;
+  g.fillText('우리 동네 소상공인 AI 활용 커뮤니티', SAFE, IMG_H + 152);
+  g.fillStyle = '#5b6782'; g.font = '24px ' + FONT;
+  g.fillText('QR로 소식방에 들어오세요 · 2026 동작구 자발적 평생학습 모임', SAFE, IMG_H + 200);
+  return c;
+}
+
+function save(item) {
+  const a = document.createElement('a'); a.href = item.url; a.download = item.name; document.body.appendChild(a); a.click(); a.remove();
+}
+
+async function handle(files) {
+  for (const f of files) {
+    if (!f.type.startsWith('image/')) continue;
+    const bmp = await createImageBitmap(f);
+    const c = await compose(bmp);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.95));
+    const base = f.name.replace(/\.[^.]+$/, '');
+    const item = { name: '엽서_' + base + '.jpg', url: URL.createObjectURL(blob) };
+    made.push(item);
+    const d = document.createElement('div'); d.className = 'item';
+    d.innerHTML = `<img src="${item.url}" alt=""><p>${item.name}</p><a href="${item.url}" download="${item.name}">저장</a>`;
+    document.getElementById('list').prepend(d);
+    if (document.getElementById('auto').checked) save(item);
+  }
+}
+
+const drop = document.getElementById('drop'), file = document.getElementById('file');
+drop.onclick = () => file.click();
+file.onchange = () => { handle([...file.files]); file.value = ''; };
+drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+drop.ondragleave = () => drop.classList.remove('over');
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); handle([...e.dataTransfer.files]); };
+document.getElementById('all').onclick = () => made.forEach(save);
+document.getElementById('clear').onclick = () => { made.length = 0; document.getElementById('list').innerHTML = ''; };
+
+// 견본 확인용: 주소 끝에 #demo 를 붙이면 샘플 그림으로 결과를 만들어 화면에 넣음
+if (location.hash === '#demo') (async () => {
+  const s = document.createElement('canvas'); s.width = 1024; s.height = 1536;
+  const g = s.getContext('2d'); const gr = g.createLinearGradient(0, 0, 0, 1536);
+  gr.addColorStop(0, '#2b3d6b'); gr.addColorStop(.5, '#6d5a8c'); gr.addColorStop(1, '#f2b680');
+  g.fillStyle = gr; g.fillRect(0, 0, 1024, 1536);
+  g.fillStyle = 'rgba(255,255,255,.85)'; for (let i = 0; i < 400; i++) { g.beginPath(); g.arc((i * 97) % 1024, (i * 173) % 1536, 4, 0, 7); g.fill(); }
+  g.fillStyle = '#fff'; g.font = 'bold 90px ' + FONT; g.textAlign = 'center'; g.fillText('AI 그림 자리', 512, 760);
+  const c = await compose(s);
+  const pre = document.createElement('pre'); pre.id = 'demo'; pre.textContent = c.toDataURL('image/png'); document.body.appendChild(pre);
+})();
+</script></body></html>
