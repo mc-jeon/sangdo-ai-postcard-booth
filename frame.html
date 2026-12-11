@@ -17,6 +17,7 @@ label{font-size:15px}
 .item img{width:100%;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .item p{margin:6px 0;font-size:13px;word-break:break-all}
 .item a{font-weight:700;color:var(--sea)}
+.adj{display:flex;flex-direction:column;gap:4px;margin:4px 0 6px;font-size:13px} .adj select{font:inherit} .adj input{width:100%}
 .tip{font-size:14px;color:var(--muted);line-height:1.6}
 </style></head><body><div class="wrap">
 <h1>엽서 틀 씌우기</h1>
@@ -26,6 +27,9 @@ label{font-size:15px}
   <label>번호 <input id="num" type="text" inputmode="numeric" placeholder="예: 027" style="width:6em"></label>
   <label><input type="checkbox" id="auto" checked> 만들면 바로 저장(다운로드)</label>
   <label><input type="checkbox" id="border" checked> 테두리 선</label>
+  <label>그림 맞추기
+    <select id="fit"><option value="fit" selected>전체 보이기 (얼굴 안 잘림)</option><option value="fill">꽉 채우기 (가장자리 잘림)</option></select>
+  </label>
   <label>화질 보정
     <select id="level"><option value="0">끄기</option><option value="1">약하게</option><option value="2" selected>보통</option><option value="3">강하게</option></select>
   </label>
@@ -33,7 +37,8 @@ label{font-size:15px}
   <button class="sub" id="clear">목록 비우기</button>
 </div>
 <div id="list"></div>
-<p class="tip">화질 보정은 그림을 엽서 크기로 부드럽게 키운 뒤 <b>선명도·대비·채도</b>를 조금 올립니다. 포토프린터는 화면보다 조금 어둡고 흐리게 나오는 편이라 ‘보통’을 권합니다. 그림이 거칠어 보이면 ‘약하게’로 낮추세요.<br>
+<p class="tip"><b>그림 맞추기</b>: ‘전체 보이기’(기본)는 그림을 자르지 않고 다 넣고, 남는 가장자리는 같은 그림을 흐리게 깔아 채웁니다. 얼굴이 잘릴 걱정이 없습니다. ‘꽉 채우기’는 가장자리가 조금 잘리며, 각 엽서 아래 <b>자를 위치</b> 막대로 위아래(가로 그림은 좌우)를 옮길 수 있습니다. 바꾼 뒤 <b>저장</b>을 다시 누르세요.<br>
+화질 보정은 그림을 엽서 크기로 부드럽게 키운 뒤 <b>선명도·대비·채도</b>를 조금 올립니다. 포토프린터는 화면보다 조금 어둡고 흐리게 나오는 편이라 ‘보통’을 권합니다. 그림이 거칠어 보이면 ‘약하게’로 낮추세요.<br>
 인쇄: 저장된 파일을 열어 <b>인쇄</b> → 프린터 선택 → 용지 <b>엽서(100×148mm)</b> · <b>여백 없음</b>. 가로 엽서는 인쇄 창에서 방향이 <b>가로</b>로 잡혔는지 미리보기로 확인하세요.<br>
 Ctrl+V로 붙여 넣을 때는 먼저 <b>번호</b> 칸에 번호표 번호를 적으면 ‘엽서_027.jpg’로 저장됩니다(비워 두면 붙여넣은 시각으로 저장). 파일 이름은 원래 이름 앞에 ‘엽서_’가 붙습니다. 단톡방에서 저장할 때 번호표 번호를 이름으로 쓰면(예: 027.jpg) 그대로 ‘엽서_027.jpg’가 됩니다.</p>
 </div>
@@ -43,7 +48,7 @@ const FONT = '"Malgun Gothic","Apple SD Gothic Neo",sans-serif';
 const qrImg = new Image(); const qrReady = new Promise(r => { qrImg.onload = r; }); qrImg.src = QR;
 const made = [];
 
-async function compose(src) {
+async function compose(src, opt = {}) {
   await qrReady;
   // 가로 그림이면 가로 엽서(1800×1200), 아니면 세로 엽서(1200×1800)
   const land = src.width > src.height * 1.05;
@@ -56,12 +61,26 @@ async function compose(src) {
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d');
   g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
-  // 그림: 안쪽 영역을 꽉 채우도록 가운데 기준 자르기
-  const s = Math.max(IW / src.width, IH / src.height);
-  const dw = src.width * s, dh = src.height * s;
+  // 그림 넣기. fit: 그림 전체를 보여 줌(얼굴이 잘리지 않음), 남는 곳은 같은 그림을 흐리게 채움
+  //            fill: 꽉 채움(가장자리 잘림). 자를 위치는 얼굴 위치 → 직접 조정값 → 위쪽 35% 기준
+  const mode = opt.mode || document.getElementById('fit').value;
   g.save(); g.beginPath(); g.rect(X0, Y0, IW, IH); g.clip();
   g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
-  g.drawImage(src, X0 + (IW - dw) / 2, Y0 + (IH - dh) / 2, dw, dh);
+  const cs = Math.max(IW / src.width, IH / src.height), cw = src.width * cs, ch = src.height * cs;
+  if (mode === 'fit') {
+    g.filter = 'blur(28px) brightness(1.05) saturate(1.1)';
+    g.drawImage(src, X0 + (IW - cw) / 2 - 40, Y0 + (IH - ch) / 2 - 40, cw + 80, ch + 80);
+    g.filter = 'none';
+    const fs = Math.min(IW / src.width, IH / src.height), fw = src.width * fs, fh = src.height * fs;
+    g.drawImage(src, X0 + (IW - fw) / 2, Y0 + (IH - fh) / 2, fw, fh);
+  } else {
+    const fx = opt.pos != null ? opt.pos / 100 : (opt.face ? opt.face.x : 0.5);
+    const fy = opt.pos != null ? opt.pos / 100 : (opt.face ? opt.face.y : 0.35);
+    // 기준점(fx,fy)이 잘린 화면의 가운데에 오도록, 그림 밖으로 나가지 않게 제한
+    const ox = Math.min(0, Math.max(IW - cw, IW / 2 - fx * cw));
+    const oy = Math.min(0, Math.max(IH - ch, IH / 2 - fy * ch));
+    g.drawImage(src, X0 + ox, Y0 + oy, cw, ch);
+  }
   g.restore();
   enhance(g, X0, Y0, IW, IH, +document.getElementById('level').value);
   // 하단 띠
@@ -115,6 +134,25 @@ function enhance(g, ox, oy, w, h, level) {
   g.putImageData(id, ox, oy);
 }
 
+// 얼굴 찾기: 브라우저가 지원할 때만(크롬 일부). 얼굴들을 감싸는 상자를 0~1 비율로 돌려줌
+async function findFaces(bmp) {
+  try {
+    if (!('FaceDetector' in window)) return null;
+    const fs = await new FaceDetector({ fastMode: true, maxDetectedFaces: 10 }).detect(bmp);
+    if (!fs.length) return null;
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (const f of fs) { const b = f.boundingBox; x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); }
+    return { x: (x0 + x1) / 2 / bmp.width, y: (y0 + y1) / 2 / bmp.height, n: fs.length };
+  } catch (e) { return null; }
+}
+
+async function render(item) {
+  const c = await compose(item.bmp, { mode: item.mode, pos: item.pos, face: item.face });
+  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.95));
+  if (item.url) URL.revokeObjectURL(item.url);
+  item.url = URL.createObjectURL(blob);
+}
+
 function save(item) {
   const a = document.createElement('a'); a.href = item.url; a.download = item.name; document.body.appendChild(a); a.click(); a.remove();
 }
@@ -123,16 +161,23 @@ async function handle(files, pasted) {
   for (const f of files) {
     if (!f.type.startsWith('image/')) continue;
     const bmp = await createImageBitmap(f);
-    const c = await compose(bmp);
-    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.95));
     const num = document.getElementById('num').value.trim();
     const t = new Date(), hh = n => String(n).padStart(2, '0');
     const base = pasted ? (num || '붙여넣기_' + hh(t.getHours()) + hh(t.getMinutes()) + hh(t.getSeconds())) : f.name.replace(/\.[^.]+$/, '');
     if (pasted) document.getElementById('num').value = '';
-    const item = { name: '엽서_' + base + '.jpg', url: URL.createObjectURL(blob) };
+    const item = { name: '엽서_' + base + '.jpg', bmp, mode: document.getElementById('fit').value, pos: null, face: await findFaces(bmp) };
+    await render(item);
     made.push(item);
     const d = document.createElement('div'); d.className = 'item';
-    d.innerHTML = `<img src="${item.url}" alt=""><p>${item.name}</p><a href="${item.url}" download="${item.name}">저장</a>`;
+    d.innerHTML = `<img alt=""><p>${item.name}</p>
+      <div class="adj"><select class="m"><option value="fit">전체 보이기</option><option value="fill">꽉 채우기</option></select>
+      <label class="pl">자를 위치 <input class="pos" type="range" min="0" max="100" step="1"></label></div>
+      <a download="${item.name}">저장</a>`;
+    const img = d.querySelector('img'), a = d.querySelector('a'), m = d.querySelector('.m'), pos = d.querySelector('.pos'), pl = d.querySelector('.pl');
+    const show = () => { img.src = item.url; a.href = item.url; pl.style.display = item.mode === 'fill' ? '' : 'none'; };
+    m.value = item.mode; pos.value = item.face ? Math.round(item.face.y * 100) : 35; show();
+    m.onchange = async () => { item.mode = m.value; await render(item); show(); };
+    pos.oninput = async () => { item.pos = +pos.value; await render(item); show(); };
     document.getElementById('list').prepend(d);
     if (document.getElementById('auto').checked) save(item);
   }
