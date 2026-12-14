@@ -33,12 +33,16 @@ label{font-size:15px}
   <label>화질 보정
     <select id="level"><option value="0">끄기</option><option value="1">약하게</option><option value="2" selected>보통</option><option value="3">강하게</option></select>
   </label>
+  <label>뽀샤시
+    <select id="soft"><option value="0">끄기</option><option value="1" selected>약하게</option><option value="2">보통</option><option value="3">강하게</option></select>
+  </label>
   <button class="sub" id="all">전체 다시 저장</button>
   <button class="sub" id="clear">목록 비우기</button>
 </div>
 <div id="list"></div>
 <p class="tip"><b>그림 맞추기</b>: ‘전체 보이기’(기본)는 그림을 자르지 않고 다 넣고, 남는 가장자리는 같은 그림을 흐리게 깔아 채웁니다. 얼굴이 잘릴 걱정이 없습니다. ‘꽉 채우기’는 가장자리가 조금 잘리며, 각 엽서 아래 <b>자를 위치</b> 막대로 위아래(가로 그림은 좌우)를 옮길 수 있습니다. 바꾼 뒤 <b>저장</b>을 다시 누르세요.<br>
 화질 보정은 그림을 엽서 크기로 부드럽게 키운 뒤 <b>선명도·대비·채도</b>를 조금 올립니다. 포토프린터는 화면보다 조금 어둡고 흐리게 나오는 편이라 ‘보통’을 권합니다. 그림이 거칠어 보이면 ‘약하게’로 낮추세요.<br>
+<b>뽀샤시</b>는 밝은 부분이 은은하게 번지고 피부톤이 화사해지는 부드러운 보정입니다. ‘강하게’는 꿈결 같은 느낌이 나지만 글씨·윤곽이 흐려 보일 수 있으니, 글씨가 많은 그림은 ‘끄기’나 ‘약하게’를 권합니다.<br>
 인쇄: 저장된 파일을 열어 <b>인쇄</b> → 프린터 선택 → 용지 <b>엽서(100×148mm)</b> · <b>여백 없음</b>. 가로 엽서는 인쇄 창에서 방향이 <b>가로</b>로 잡혔는지 미리보기로 확인하세요.<br>
 Ctrl+V로 붙여 넣을 때는 먼저 <b>번호</b> 칸에 번호표 번호를 적으면 ‘엽서_027.jpg’로 저장됩니다(비워 두면 붙여넣은 시각으로 저장). 파일 이름은 원래 이름 앞에 ‘엽서_’가 붙습니다. 단톡방에서 저장할 때 번호표 번호를 이름으로 쓰면(예: 027.jpg) 그대로 ‘엽서_027.jpg’가 됩니다.</p>
 </div>
@@ -83,6 +87,7 @@ async function compose(src, opt = {}) {
   }
   g.restore();
   enhance(g, X0, Y0, IW, IH, +document.getElementById('level').value);
+  soften(g, c, X0, Y0, IW, IH, +document.getElementById('soft').value);
   // 하단 띠
   g.fillStyle = '#ffffff'; g.fillRect(X0, IMG_Y1, IW, BAND);
   g.fillStyle = '#e8407f'; g.fillRect(X0, IMG_Y1, IW, 8);
@@ -132,6 +137,24 @@ function enhance(g, ox, oy, w, h, level) {
     d[i] = r; d[i + 1] = gg; d[i + 2] = b;   // Uint8ClampedArray 가 0~255로 자동 제한
   }
   g.putImageData(id, ox, oy);
+}
+
+// 뽀샤시: 흐리게 한 밝은 사본을 '스크린'으로 겹쳐 빛 번짐 + 살짝 밝게 + 연분홍 톤. 단계 0~3
+function soften(g, c, x, y, w, h, level) {
+  if (!level) return;
+  const BLUR = [0, 10, 16, 22][level], GLOW = [0, 0.22, 0.34, 0.48][level], TINT = [0, 0.06, 0.09, 0.12][level];
+  const t = document.createElement('canvas'); t.width = w; t.height = h;
+  t.getContext('2d').drawImage(c, x, y, w, h, 0, 0, w, h);
+  g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+  g.globalCompositeOperation = 'screen'; g.globalAlpha = GLOW;
+  g.filter = `blur(${BLUR}px) brightness(1.08) saturate(0.9)`;
+  g.drawImage(t, x, y);
+  g.filter = 'none';
+  g.globalCompositeOperation = 'soft-light'; g.globalAlpha = TINT * 4;
+  g.fillStyle = '#ffd9e2'; g.fillRect(x, y, w, h);                          // 화사한 연분홍 톤
+  g.globalCompositeOperation = 'source-over'; g.globalAlpha = TINT;
+  g.fillStyle = '#fff6f8'; g.fillRect(x, y, w, h);                          // 살짝 뿌옇게(밝게)
+  g.restore();
 }
 
 // 얼굴 찾기: 브라우저가 지원할 때만(크롬 일부). 얼굴들을 감싸는 상자를 0~1 비율로 돌려줌
